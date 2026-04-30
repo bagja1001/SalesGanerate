@@ -6,6 +6,174 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Syne', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ==================== CUSTOM STYLES ==================== */
+@layer base {
+    :root {
+        --color-primary: 79 99 210;      /* #4f63d2 */
+        --color-primary-dark: 124 58 237;  /* #7c3aed */
+        --color-success: 5 150 105;       /* #059669 */
+        --color-danger: 220 38 38;        /* #dc2626 */
+        --color-warning: 217 119 6;       /* #d97706 */
+        --color-slate-light: 248 250 252; /* #f8fafc */
+        --color-slate-dark: 15 23 42;     /* #0f172a */
+        
+        color-scheme: light dark;
+    }
+
+    * {
+        @apply transition-colors duration-200;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        font-size: 15px; /* Base font size reduction for tighter look */
+    }
+
+    body {
+        @apply bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased;
+        letter-spacing: -0.01em;
+    }
+}
+
+@layer components {
+    /* ==================== LAYOUT & CONTAINERS ==================== */
+    .container-app {
+        @apply mx-auto px-5 sm:px-8 max-w-6xl; /* Reduced max-width for better readability */
+    }
+
+    .section-spacing {
+        @apply py-12 md:py-20;
+    }
+
+    /* ==================== TYPOGRAPHY (Refined Sizes) ==================== */
+    .heading-1 {
+        @apply text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight leading-[1.1];
+    }
+
+    .heading-2 {
+        @apply text-2xl sm:text-3xl lg:text-3xl font-display font-bold tracking-tight leading-[1.2];
+    }
+
+    .heading-3 {
+        @apply text-lg sm:text-xl lg:text-2xl font-display font-bold leading-snug;
+    }
+
+    .heading-4 {
+        @apply text-base sm:text-lg font-bold;
+    }
+
+    .text-body {
+        @apply text-[0.95rem] leading-relaxed text-slate-500 dark:text-slate-400;
+    }
+
+    .text-small {
+        @apply text-[0.85rem] leading-relaxed text-slate-500 dark:text-slate-400;
+    }
+
+    .text-meta {
+        @apply text-[0.7rem] font-bold uppercase tracking-[0.1em] text-slate-400;
+    }
+
+    /* ==================== BUTTONS (More Compact) ==================== */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold transition-all duration-300;
+        @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:focus:ring-offset-slate-900;
+        @apply disabled:opacity-50 disabled:cursor-not-allowed;
+        @apply text-[0.9rem];
+    }
+
+    .btn-lg {
+        @apply px-7 py-3.5 text-[1rem];
+    }
+
+    .btn-sm {
+        @apply px-3.5 py-1.5 text-[0.8rem];
+    }
+
+    .btn-primary {
+        @apply bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-sm;
+    }
+
+    .btn-secondary {
+        @apply bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700;
+    }
+
+    .btn-outline {
+        @apply border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900/50;
+    }
+
+    .btn-ghost {
+        @apply text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900/50 hover:text-slate-900 dark:hover:text-white;
+    }
+
+    /* ==================== CARDS (Minimalist) ==================== */
+    .card {
+        @apply bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-6 shadow-sm;
+    }
+
+    .card-elevated {
+        @apply bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none;
+    }
+
+    /* ==================== INPUTS (Modern Tighter Look) ==================== */
+    .form-group {
+        @apply mb-4;
+    }
+
+    .form-label {
+        @apply block text-[0.8rem] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+        @apply w-full px-4 py-2.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 text-[0.95rem] text-slate-900 dark:text-slate-100 placeholder-slate-400;
+        @apply focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all;
+    }
+
+    /* ==================== BADGES ==================== */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-lg text-[0.7rem] font-bold uppercase tracking-wider;
+    }
+
+    .badge-primary {
+        @apply bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400;
+    }
+
+    /* ==================== ALERTS ==================== */
+    .alert {
+        @apply border rounded-xl p-4 flex gap-3 shadow-lg backdrop-blur-md;
+    }
+
+    .alert-success {
+        @apply bg-emerald-50/90 border-emerald-100 text-emerald-700 dark:bg-emerald-900/20 dark:border-emerald-800 dark:text-emerald-400;
+    }
+
+    .alert-danger {
+        @apply bg-red-50/90 border-red-100 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-400;
+    }
+}
+
+/* Custom Utilities */
+.gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent;
+}
+
+.shadow-glow {
+    @apply shadow-lg shadow-blue-500/10 dark:shadow-violet-500/10;
+}
+
+/* Animation Refinement */
+@keyframes slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+    animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
